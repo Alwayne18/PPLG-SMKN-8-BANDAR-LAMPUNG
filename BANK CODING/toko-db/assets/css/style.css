@@ -1,0 +1,191 @@
+/* 🌞 WARNA UTAMA */
+:root {
+  --yellow: #FFD53D;
+  --yellow-light: #FFF4C2;
+  --white: #ffffff;
+  --gray: #f5f5f5;
+  --dark: #333;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: var(--gray);
+  color: var(--dark);
+}
+
+/* 🔑 LOGIN PAGE */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--yellow-light), var(--white));
+}
+
+.login-box {
+  width: 320px;
+  background: var(--white);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px var(--shadow);
+  text-align: center;
+}
+
+.login-box h2 {
+  color: var(--dark);
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+.login-box input:focus {
+  border-color: var(--yellow);
+  outline: none;
+  box-shadow: 0 0 6px var(--yellow-light);
+}
+
+.login-box button {
+  background: var(--yellow);
+  border: none;
+  color: var(--dark);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.3s;
+}
+
+.login-box button:hover {
+  background: #ffdd55;
+  transform: translateY(-2px);
+}
+
+/* 🚪 NAVBAR */
+nav {
+  background: var(--yellow);
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+nav h2 {
+  font-size: 20px;
+  color: var(--dark);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  margin-left: 15px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--white);
+}
+
+/* 📋 MAIN CONTENT */
+main {
+  padding: 30px;
+  background: var(--white);
+  margin: 30px auto;
+  width: 90%;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+main h2 {
+  margin-bottom: 20px;
+  color: var(--dark);
+  font-size: 24px;
+}
+
+/* 🧾 TABEL DATA */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+table thead {
+  background-color: var(--yellow);
+  color: var(--dark);
+}
+
+table th, table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+table tr:hover {
+  background-color: var(--yellow-light);
+}
+
+/* ✨ BUTTONS */
+button, .btn {
+  background: var(--yellow);
+  color: var(--dark);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+  background: #ffdf70;
+  transform: translateY(-2px);
+}
+
+/* ⚠️ ERROR MESSAGE */
+.error {
+  background-color: #ffe5e5;
+  border-left: 4px solid red;
+  color: red;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  main {
+    width: 95%;
+    padding: 15px;
+  }
+
+  table th, table td {
+    font-size: 14px;
+  }
+}

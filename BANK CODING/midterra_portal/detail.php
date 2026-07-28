@@ -1,0 +1,93 @@
+<?php
+include "config.php";
+
+if (!isset($_GET['id'])) {
+    header("Location: index.php");
+    exit;
+}
+
+$id = intval($_GET['id']);
+$query = mysqli_query($koneksi, "SELECT * FROM posts WHERE id_post = $id");
+if (!$query) {
+    die("Query error: " . mysqli_error($koneksi));
+}
+$post = mysqli_fetch_assoc($query);
+
+if (!$post) {
+    echo "Postingan tidak ditemukan!";
+    exit;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title><?php echo htmlspecialchars($post['judul']); ?> - Midterra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: radial-gradient(circle at top, #1a1a40, #0d0d1a);
+            color: #e0e0ff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, #4b0082, #0d47a1);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+        .container {
+            width: 70%;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 15px;
+            color: #80dfff;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        p {
+            line-height: 1.8;
+        }
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #00e6ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back:hover {
+            color: #80dfff;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Midterra Portal</h1>
+</header>
+
+<div class="container">
+    <h2><?php echo htmlspecialchars($post['judul']); ?></h2>
+    <p><em><?php echo $post['tanggal']; ?></em></p>
+    <?php if (!empty($post['foto'])): ?>
+        <img src="uploads/<?php echo htmlspecialchars($post['foto']); ?>" alt="Gambar">
+    <?php endif; ?>
+    <p><?php echo nl2br(htmlspecialchars($post['isi'])); ?></p>
+    <a class="back" href="index.php">← Kembali</a>
+</div>
+</body>
+</html>
